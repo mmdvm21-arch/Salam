@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salam :)</title>
+<style>
+  body {
+    background: #0d1117;
+    color: #39ff14;
+    font-family: "Courier New", monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  #terminal {
+    max-width: 600px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .cursor {
+    display: inline-block;
+    width: 10px;
+    background: #39ff14;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  #buttons { margin-top: 30px; display: none; text-align: center; }
+  button {
+    background: transparent;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    padding: 12px 24px;
+    margin: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+  button:hover { background: #39ff14; color: #0d1117; }
+  #reply { margin-top: 20px; display: none; font-size: 1.1rem; text-align: center; max-width: 600px; }
+</style>
+</head>
+<body>
+  <div id="terminal"><span id="text"></span><span class="cursor">&nbsp;</span></div>
+
+  <div id="buttons">
+    <button onclick="answer('yes')">Bəli, olar</button>
+    <button onclick="answer('no')">Bir az fikirləşim</button>
+  </div>
+  <div id="reply"></div>
+
+<script>
+  const lines = [
+    "> Salam...",
+    "> Bu səhifə zərərsizdir, içində yalnız bir mesaj var :)",
+    "",
+    "> Sizi çoxdan izləyirəm, profilinizə də çox baxmışam.",
+    "> Bunu hamı edər deyə düşünə bilərsiniz. Amma xeyr.",
+    "> Mən heç vaxt heç kimə belə yazmamışam. Siz ilk olursunuz.",
+    "",
+    "> Necə addım atacağımı bilmədim.",
+    "> Videolarınıza baxdım, IT ilə məşğul olduğunuzu gördüm.",
+    "> Düşündüm ki, IT-dən başı çıxan birinə ən gözəl tanışlıq üsulu kod olar.",
+    "",
+    "> Bəlkə də bu sizə təklif olunan ilk belə dəvət deyil.",
+    "> Amma mənim üçün ilkdir.",
+    "> Sizi tanımaq istərdim, əgər mümkündürsə.",
+    "",
+    "> if (siz === razısınız) { birlikdə kofe içək(); }"
+  ];
+
+  const textEl = document.getElementById("text");
+  let lineIndex = 0, charIndex = 0;
+
+  function type() {
+    if (lineIndex < lines.length) {
+      if (charIndex < lines[lineIndex].length) {
+        textEl.textContent += lines[lineIndex][charIndex++];
+        setTimeout(type, 35);
+      } else {
+        textEl.textContent += "\n";
+        lineIndex++;
+        charIndex = 0;
+        setTimeout(type, 500);
+      }
+    } else {
+      document.getElementById("buttons").style.display = "block";
+    }
+  }
+  type();
+
+  function answer(choice) {
+    const r = document.getElementById("reply");
+    r.style.display = "block";
+    r.textContent = choice === "yes"
+      ? "Çox sevindim! Mənə yaza bilərsiniz :)"
+      : "Problem deyil, tələsmək lazım deyil. Yaxşı günlər!";
+    document.getElementById("buttons").style.display = "none";
+  }
+</script>
+</body>
+</html>
